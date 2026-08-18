@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Never commit session logs — they contain reasoning text, tool calls,
+# and local paths. Use them only locally with `--session`.
+sessions/
+*.zstd
+*.jsonl
+
+# Logs and editor noise
+*.log
+.DS_Store

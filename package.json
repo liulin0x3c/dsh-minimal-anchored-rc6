@@ -1,0 +1,26 @@
+{
+  "name": "dsh-minimal-anchored-rc6",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness agent preset: Minimal-mode first-round anchor (persistent bash + str_replace_editor, 1024 output cap, clean context), auto-unlocking the full coding catalog after the first tool call or reply. Adapted and verified on DSH 0.1.0-rc.6 / Linux with deepseek-v4-pro. Derived from xiaobright/dsh-anchored-standard and KDB-Wind/dsh-minimal-anchored (MIT); unofficial, not endorsed by upstream authors or DeepSeek.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "agent-preset",
+    "minimal",
+    "anchored",
+    "tool-bootstrap",
+    "deepseek-v4-pro",
+    "rc6",
+    "prompt-engineering",
+    "tool-catalog"
+  ],
+  "scripts": {
+    "test": "node test/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

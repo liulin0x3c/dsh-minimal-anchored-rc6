@@ -1,0 +1,42 @@
+# NOTICE
+
+本项目的设计与实现**参考并派生自**以下开源项目(均为 MIT 许可)。
+核心设计——首轮锚定、晋升机制、1024 输出帽、注入上下文抑制——**并非本项目原创**。
+上游版权声明已按 MIT 要求保留在本仓库 [LICENSE](LICENSE) 中。
+
+## 设计来源(参考其代码与文档,本项目为独立重写)
+
+- **xiaobright/dsh-anchored-standard**
+  https://github.com/xiaobright/dsh-anchored-standard
+  原始的两阶段锚定设计:首轮 Minimal 对齐工具面 + 1024 输出帽 + 注入上下文剥离,
+  首次工具调用后恢复完整 Standard 目录。(MIT,Copyright (c) 2026 xiaobright)
+  触发机制实验文档:
+  https://github.com/xiaobright/modeltest/blob/main/docs/v4.1/DEEPSEEK_V4_TRIGGER_MECHANISM_EXPERIMENTS_20260814.md
+
+- **KDB-Wind/dsh-minimal-anchored**
+  https://github.com/KDB-Wind/dsh-minimal-anchored
+  官方 Minimal 工具 schema 引导(persistent bash + str_replace_editor)、
+  promoteOn 语义、持久事件推导晋升、过滤器降级兜底设计。
+  (MIT,Copyright (c) 2026 KDB-Wind)
+
+## 组合行来源(直接复制自 DeepSeek Harness 官方 shipped presets)
+
+- **DeepSeek Harness(官方)**
+  https://github.com/deepseek-ai/deepseek-harness
+  本仓库 `agent.cordis.yml` 中的 Minimal 行(persistent-shell / filesystem /
+  persona)与 code 行(编码工具集)直接取自 npm 包
+  `@deepseek-ai/dsh@0.1.0-rc.6` 的 shipped presets:
+  `config/agent-presets/minimal/agent.cordis.yml` 与
+  `config/agent-presets/code/agent.cordis.yml`。
+  (MIT,Portions Copyright (c) 2026 DeepSeek)
+
+## 本仓库的增量工作
+
+——**在 DeepSeek Harness(DSH)上、以 `deepseek-v4-pro`(DeepSeek V4 Pro)模型完成**——
+包括:0.1.0-rc.6 事件/类型契约适配、Linux 下工具重名规避、plan mode 兼容修复、
+PTC 呈现互斥说明、零依赖冒烟测试与端到端会话验证。
+
+## 非官方声明
+
+本项目与上游作者(xiaobright、KDB-Wind)及 DeepSeek 官方**无任何关联,亦未获得其背书**。
+上游若已修复对应问题(如 dsh-anchored-standard Issue #32),请优先考虑使用上游版本。

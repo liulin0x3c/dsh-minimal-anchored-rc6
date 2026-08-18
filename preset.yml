@@ -1,0 +1,3 @@
+name: 极简锚定模式
+description: 首轮以极简模式精确开场(极简 system prompt、仅持久 bash 与 str_replace_editor、1024 输出上限、无自动注入上下文),首次工具调用或回复后自动解锁完整代码工具目录与代码模式 prompt。
+order: 5
